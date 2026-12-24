@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas from Growth Keys</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A Christmas card from your team at Growth Keys. Unlock it.">
+<meta name="theme-color" content="#293726">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You've got a Christmas card from Growth Keys">
+<meta property="og:description" content="We made you something. Unlock it.">
+<!-- Full address on purpose: some apps skip the picture without it. Change it if the card moves. -->
+<meta property="og:image" content="https://christmas2026.gkeys.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/rim3cty.css">
+<link rel="preload" as="image" href="scenes/branch.webp">
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="is-locked">
+
+<div class="loader" id="loader">
+  <canvas class="iris" id="iris" aria-hidden="true"></canvas>
+  <svg class="loader-key" id="loader-key" viewBox="0 0 177.57 442.31" aria-hidden="true">
+    <defs><clipPath id="kh"><path d="M149.22,152.14c-10.18,9.38-15.5,22.9-14.53,36.73l16.23,232.24c0,11.88-9.28,21.2-21.16,21.2H47.82c-11.88,0-21.16-9.31-21.16-21.2l16.23-232.24c.97-13.83-4.34-27.35-14.53-36.73C10.91,136.12,0,113.15,0,87.61,0,38.79,40.1-.62,88.79,0c48.68-.63,88.79,38.78,88.79,87.61,0,25.54-10.91,48.51-28.36,64.53Z"/></clipPath></defs>
+    <g clip-path="url(#kh)">
+      <rect width="177.57" height="442.31" fill="#cfff2e" opacity=".16"/>
+      <rect class="key-fill" id="key-fill" width="177.57" height="442.31" fill="#cfff2e"/>
+    </g>
+  </svg>
+  <div class="loader-copy">
+    <p class="eyebrow">A Christmas card for</p>
+    <h1 class="loader-title" id="loader-title">You</h1>
+    <p class="loader-attn" id="loader-attn" hidden></p>
+    <div class="loader-actions" id="loader-actions">
+      <button type="button" class="btn" id="enter-music">Unlock with music</button>
+      <button type="button" class="btn-quiet" id="enter-quiet">Unlock quietly</button>
+    </div>
+  </div>
+  <p class="sr-only" id="loader-status" role="status">Loading your card</p>
+</div>
+
+<div class="stage" aria-hidden="true">
+  <div class="shot" data-shot="branch"><div class="frame"><img src="scenes/branch.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot" data-shot="forest"><div class="frame"><img src="scenes/forest.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+  <div class="shot" data-shot="room"><div class="frame"><img src="scenes/room.webp" alt="" width="1536" height="864" decoding="async"></div></div>
+</div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<div class="sky" aria-hidden="true"><div class="santa-float" id="santa-float">
+  <p class="santa-says" id="santa-says"></p>
+  <div class="santa-turn"><img class="sleigh" src="santa-sleigh.webp" alt="" width="1100" height="488" decoding="async"></div>
+</div></div>
+
+<div id="card" inert>
+<header class="topbar">
+  <a class="brand" id="brand" href="https://growthkeys.com" target="_blank" rel="noopener"><img src="logo.png" alt="Growth Keys" width="777" height="212"></a>
+  <div class="toggles">
+    <button type="button" class="tog" id="tog-music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="tog-text">Music</span></button>
+    <button type="button" class="tog is-on" id="tog-snow" aria-pressed="true" aria-label="Snow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span class="tog-text">Snow</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-inner" id="hero-inner">
+      <p class="eyebrow">From all of us at Growth Keys<sup class="tm">™</sup></p>
+      <h2 class="hero-title">Merry<br>Christmas</h2>
+      <p class="hero-for" id="hero-for">to you and your whole team</p>
+      <p class="hero-hint">Scroll to read your card <span class="mouse" aria-hidden="true"><span></span></span></p>
+    </div>
+  </section>
+
+  <section class="note" id="note">
+    <div class="note-card">
+      <h2 class="note-dear" id="note-dear" data-fade>Hey there,</h2>
+      <p data-fade>Thank you for trusting us with <mark class="hl" data-var="business">your business</mark> this year.</p>
+      <p data-fade>You had plenty of agencies to pick from, and every one of them has a very nice slide deck. You picked us. We don't take that lightly.</p>
+      <p data-fade>So we have one request: close the laptop. Eat the second slice of pie. Let somebody else be in charge of the thermostat.</p>
+      <p data-fade>You earned it.</p>
+      <div class="note-sign" data-fade>
+        <span class="chip"><svg viewBox="0 0 177.57 442.31" aria-hidden="true"><path fill="#cfff2e" d="M149.22,152.14c-10.18,9.38-15.5,22.9-14.53,36.73l16.23,232.24c0,11.88-9.28,21.2-21.16,21.2H47.82c-11.88,0-21.16-9.31-21.16-21.2l16.23-232.24c.97-13.83-4.34-27.35-14.53-36.73C10.91,136.12,0,113.15,0,87.61,0,38.79,40.1-.62,88.79,0c48.68-.63,88.79,38.78,88.79,87.61,0,25.54-10.91,48.51-28.36,64.53Z"/></svg></span>
+        <p>Merry Christmas,<strong id="signed-by">The Growth Keys team</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="promise-panel">
+      <p class="eyebrow" data-fade>Looking ahead to <span id="next-year">2027</span></p>
+      <h2 class="big" data-reveal>Rest up. We've got more doors to unlock for <span class="lime" data-var="business">your business</span><span id="stop">.</span></h2>
+    </div>
+  </section>
+
+  <footer class="card-footer">
+    <p class="merry">Happy New Year<span id="footer-name"></span></p>
+    <a href="https://growthkeys.com" target="_blank" rel="noopener"><img class="footer-logo" src="logo.png" alt="Growth Keys: unlock brand, marketing, sales and scale" width="777" height="212"></a>
+  </footer>
+</main>
+</div>
+<div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+<script src="config.js"></script>
+<!-- if the card's script ever fails to load, show the plain card instead of a stuck lock -->
+<script src="card.js" onerror="document.body.className='is-plain'; document.getElementById('card').inert = false"></script>
+</body>
+</html>
