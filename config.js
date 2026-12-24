@@ -29,6 +29,26 @@ window.CARD = {
     { name: 'Jaret Wieland', company: 'Growth Colab', role: 'Business Growth Strategist', photo: 'team/jaret.webp' },
   ],
 
+  // Client logos for the cover, matched to "business" in the link (lowercase).
+  // "plate" puts a white card behind logos that need a light background.
+  // "showName" keeps the business name under a logo that is only a symbol.
+  // A business that is not listed here shows its name in type instead.
+  logos: {
+    'fort wayne door & dock': { file: 'logos/fort-wayne-door-dock.webp', plate: true },
+    'growth colab': { file: 'logos/growth-colab.svg', showName: true },
+    'bulldog battery': { file: 'logos/bulldog-battery.webp' },
+    'indiana talent attraction': { file: 'logos/indiana-talent-attraction.webp', plate: true },
+    'circle auto repair': { file: 'logos/circle-auto-repair.webp' },
+    'carpet masters': { file: 'logos/carpet-masters.webp' },
+    'util-locators': { file: 'logos/util-locators.webp' },
+    'trusted manufacturing': { file: 'logos/trusted-manufacturing.webp', plate: true },
+    'quikcut': { file: 'logos/quikcut.webp', plate: true },
+    'triton metal products': { file: 'logos/triton-metal-products.webp' },
+    'the hartley press': { file: 'logos/the-hartley-press.webp', plate: true },
+    'music encounters': { file: 'logos/music-encounters.webp' },
+    'go loadmac': { file: 'logos/go-loadmac.webp' },
+  },
+
   // The year in "Looking ahead to ...".
   nextYear: '2027',
 };

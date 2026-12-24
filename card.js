@@ -24,6 +24,15 @@
   const title = $('loader-title');
   title.textContent = business || name || 'You';
   title.classList.toggle('is-long', title.textContent.length > 20);
+  // Show the client's logo on the cover. If it fails to load, the name stays.
+  const logo = (CARD.logos || {})[business.toLowerCase()];
+  if (logo) {
+    const img = $('loader-logo');
+    img.classList.toggle('on-plate', !!logo.plate);
+    img.classList.toggle('with-name', !!logo.showName);
+    img.onload = () => { img.hidden = false; if (!logo.showName) title.classList.add('sr-only'); };
+    img.src = logo.file;
+  }
   if (business && name) { $('loader-attn').textContent = `Attention: ${name}`; $('loader-attn').hidden = false; }
   $('hero-for').textContent = name && business ? `to ${name} and everyone at ${business}`
     : business ? `to everyone at ${business}`
