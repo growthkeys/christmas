@@ -14,6 +14,17 @@ window.CARD = {
   // Who signs the note.
   signedBy: 'The Growth Keys team',
 
+  // The faces under the signature, in this order. Delete a line to remove someone.
+  // "photo" is a square picture in the team folder. Leave it '' to show initials.
+  team: [
+    { name: 'Dustin Keeslar', role: 'Owner and Lead Strategist', photo: 'team/dustin.webp' },
+    { name: 'Shaira Mendoza', role: 'Project Manager', photo: '' },
+    { name: 'Stephen Griffith', role: 'Full Stack Developer', photo: '' },
+    { name: 'Archie Brady', role: 'Web and SEO Partner', photo: 'team/archie.webp' },
+    { name: 'Jason Mann', role: 'Photographer and Videographer', photo: '' },
+    { name: 'Lauren Caggiano', role: 'Copy Editor', photo: 'team/lauren.webp' },
+  ],
+
   // The year in "Looking ahead to ...".
   nextYear: '2027',
 };

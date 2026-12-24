@@ -35,6 +35,24 @@
   if (business.endsWith('.')) $('stop').remove();   // no double full stop after "Co."
   if (CARD.signedBy) $('signed-by').textContent = CARD.signedBy;
   if (CARD.nextYear) $('next-year').textContent = CARD.nextYear;
+  (CARD.team || []).forEach((p) => {
+    const li = document.createElement('li'), who = document.createElement('strong');
+    const initials = () => {
+      const f = document.createElement('span'); f.className = 'face'; f.setAttribute('aria-hidden', 'true');
+      f.textContent = p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+      return f;
+    };
+    let face;
+    if (p.photo) {
+      face = new Image(120, 120); face.className = 'face'; face.alt = '';
+      face.onerror = () => face.replaceWith(initials());
+      face.src = p.photo;
+    } else face = initials();
+    who.textContent = p.name;
+    li.append(face, who, p.role || '');
+    $('team').append(li);
+    $('team').hidden = false;
+  });
   if (name || business) document.title = `Merry Christmas, ${name || business}`;
 
   // ---------------------------------------------------- words that fill in
@@ -86,7 +104,7 @@
     W = innerWidth; H = innerHeight;
     maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
     const top = (id) => $(id).offsetTop, h = (id) => $(id).offsetHeight;
-    A = { heroEnd: top('hero') + h('hero') - H, note: top('note'), promise: top('promise'), promiseH: h('promise') };
+    A = { heroText: $('hero-inner').firstElementChild.offsetTop, heroEnd: top('hero') + h('hero') - H, note: top('note'), promise: top('promise'), promiseH: h('promise') };
     santaKeys = null;
     sizeFx();
   };
@@ -160,11 +178,17 @@
   };
   let santaKeys = null;
   const pose = (cx, cy, s, o = 1, say) => ({ cx, cy, s, o, say });
+  // centred over the headline, sized to fit between the top bar and the first line
+  const heroPose = () => {
+    const gap = H < 480 ? 12 : phone() ? 60 : 28, full = floatW() * 0.444;
+    const s = clamp((A.heroText - gap - 70) / full, 0.3, phone() ? 1.15 : 1);
+    return pose(0.5, (A.heroText - gap - full * s / 2) / H, s);
+  };
   const buildSantaKeys = () => {
     const p = phone();
     const thanks = business ? `Thank you, ${business}!` : 'Thank you!';
     return [
-      [0, p ? pose(0.5, 0.14, 0.9) : pose(0.83, 0.17, 0.85)],
+      [0, heroPose()],
       [A.heroEnd * 0.85, p ? pose(0.5, 0.1, 0.6) : pose(0.68, 0.14, 0.55)],
       [A.note + H * 0.3, p ? pose(0.5, 0.08, 0.6, 0) : pose(0.8, 0.3, 0.6, 1, thanks)],
       [A.promise - H * 0.1, p ? pose(0.5, 0.1, 0.5, 0) : pose(0.78, 0.2, 0.4)],
@@ -187,8 +211,9 @@
     return { x: v('cx') * W - w / 2, y: v('cy') * H - w * 0.22, s, o: clamp(v('o') * 1.5 - 0.5, 0, 1), near };
   };
   let santaMode = 'wait', introT0 = 0, lastSaid = null, restFor = 0, sayTimer = 0;
-  const say = (text, ms = 2800) => {
+  const say = (text, ms = 2800, side = false) => {
     clearTimeout(sayTimer);
+    says.classList.toggle('is-side', side);
     says.textContent = text; says.classList.add('is-on');
     sayTimer = setTimeout(() => says.classList.remove('is-on'), ms);
   };
@@ -206,7 +231,7 @@
       const p = introPos(e), px = fl.x, py = fl.y;
       fl.x = p.x; fl.y = p.y; fl.s = p.s; fl.o = Math.min(1, k * 5);
       fl.vx = (fl.x - px) / Math.max(dt, 0.001); fl.vy = (fl.y - py) / Math.max(dt, 0.001);
-      if (k > 0.72 && !lastSaid) { lastSaid = 'intro'; say(name ? `Ho ho ho, ${name}!` : 'Ho ho ho!', 3200); }
+      if (k > 0.72 && !lastSaid) { lastSaid = 'intro'; say(name ? `Ho ho ho, ${name}!` : 'Ho ho ho!', 3200, !phone() || H < 480); }
       if (k >= 1) { santaMode = 'scroll'; Object.assign(gd, { x: fl.x, y: fl.y, s: fl.s, vx: 0, vy: 0, vs: 0 }); }
     } else {
       const tgt = santaTarget(smoothY);
@@ -235,7 +260,9 @@
     const turnK = Math.sin(Math.PI / 2 * (1 - Math.abs(f)));
     float.style.opacity = fl.o.toFixed(3);
     says.style.setProperty('--k', (1 / Math.max(0.2, fl.s)).toFixed(3));
-    float.style.transform = `translate3d(${(fl.x + ix).toFixed(2)}px, ${(fl.y + iy + turnK * 10).toFixed(2)}px, 0) rotate(${(fl.tilt + ir).toFixed(3)}deg) scale(${fl.s.toFixed(4)})`;
+    // the browser scales around the middle, but x and y mean the top left corner
+    const off = (fl.s - 1) * floatW() / 2;
+    float.style.transform = `translate3d(${(fl.x + ix + off).toFixed(2)}px, ${(fl.y + iy + turnK * 10 + off * 0.444).toFixed(2)}px, 0) rotate(${(fl.tilt + ir).toFixed(3)}deg) scale(${fl.s.toFixed(4)})`;
     turn.style.transform = `perspective(1100px) rotateY(${((1 - f) * 90).toFixed(2)}deg)`;
     const speed = Math.hypot(fl.vx, fl.vy);
     if (speed > 40 && fl.o > 0.3 && !reduce) {
@@ -403,7 +430,13 @@
     apply(shots.room, rIn, placement(lerp(1.35, 1.04, ease(rIn)) * (1 - 0.04 * rLife), 0.62, 0.45), (1 - rIn) * 10);
   };
   const brand = $('brand'), panels = [...document.querySelectorAll('.note-card, .promise-panel')];
+  const toggles = $('toggles'), under = (el) => {
+    const n = el.getBoundingClientRect(), b = toggles.getBoundingClientRect(), mid = b.top + b.height / 2;
+    return n.top < mid && n.bottom > mid && n.right > b.left;
+  };
   const updateText = () => {
+    toggles.classList.toggle('on-cream', under(panels[0]));
+    toggles.classList.toggle('on-dark', under(panels[1]));
     // step aside while a card scrolls beneath the logo
     brand.classList.toggle('is-covered', panels.some((el) => { const r = el.getBoundingClientRect(); return r.top < 80 && r.bottom > 10; }));
     reveals.forEach((el) => {

@@ -78,21 +78,29 @@ h1, h2, p { margin: 0; }
   transform-origin: 50% 0; transform: translateX(-50%) scale(var(--k, 1)); opacity: 0; transition: opacity .4s ease;
 }
 .santa-says.is-on { opacity: 1; }
+/* beside the sleigh while Santa sits above the headline, so it never covers the words */
+.santa-says.is-side { left: 100%; top: 40%; margin: 0; transform-origin: 0 50%; transform: translateY(-50%) scale(var(--k, 1)); }
 
 /* ---------- top bar ---------- */
 .topbar { position: fixed; left: 0; right: 0; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad) 0; pointer-events: none; }
 .topbar > * { pointer-events: auto; }
-/* the wordmark only: the tagline is cropped here and shown in full in the footer */
 .brand { transition: opacity .3s ease, visibility .3s; }
 .brand.is-covered { opacity: 0; visibility: hidden; }
-.brand img { display: block; height: 46px; width: 89px; object-fit: cover; object-position: left; }
+.brand img { display: block; height: auto; width: 230px; }
 .toggles { display: flex; gap: 10px; }
 .tog {
-  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 5px; cursor: pointer;
-  border: 1px solid rgba(246, 241, 230, .4); background: rgba(21, 23, 30, .92); font-size: 15px; transition: background .3s, color .3s;
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid currentColor; background: transparent; color: var(--cream); transition: color .3s;
 }
+.tog::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; } /* easier to tap than it looks */
+.tog::after { content: ""; position: absolute; width: 24px; height: 2px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); } /* the slash that means off */
 .tog svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tog.is-on { background: var(--cream); color: var(--charcoal); border-color: var(--cream); }
+.tog.is-on { color: var(--lime); }
+.tog.is-on::after { display: none; }
+.tog:hover { color: #fff; }
+/* on phones the cards slide under the buttons: match the card so its words don't show through */
+.toggles.on-cream .tog, .toggles.on-cream .tog:hover { color: var(--deep); background: var(--cream); }
+.toggles.on-dark .tog { background: var(--deep); }
 .progress { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; height: 4px; background: rgba(246, 241, 230, .14); }
 .progress span { display: block; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: 0 0; }
 
@@ -100,9 +108,9 @@ h1, h2, p { margin: 0; }
 /* the hero text grows as it fades; clip keeps that from widening the page */
 main { position: relative; z-index: 3; overflow-x: clip; }
 .hero { height: 230vh; }
-.hero-inner { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--pad); text-shadow: 0 2px 18px rgba(11, 12, 16, .8); }
+.hero-inner { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14vh var(--pad) 0; text-shadow: 0 2px 18px rgba(11, 12, 16, .8); }
 .hero-title {
-  margin: 14px 0 0; font: 900 clamp(44px, 11.5vw, 176px)/.92 var(--display); font-variation-settings: "wdth" 100, "wght" 600;
+  margin: 14px 0 0; font: 900 clamp(44px, min(11.5vw, 20vh), 176px)/.92 var(--display); font-variation-settings: "wdth" 100, "wght" 600;
   letter-spacing: .04em; margin-right: -.04em; text-transform: uppercase; text-shadow: 0 8px 50px rgba(11, 12, 16, .6);
 }
 .hero-for { margin-top: 24px; max-width: 26em; font-size: clamp(20px, 2.2vw, 32px); line-height: 1.3; color: var(--lime); text-wrap: balance; overflow-wrap: anywhere; }
@@ -124,6 +132,11 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 .note-sign strong { display: block; color: var(--charcoal); font-size: 1.15em; font-weight: 700; font-variation-settings: "wdth" 100, "wght" 700; }
 .chip { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--deep); }
 .chip svg { height: 32px; }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 14px; margin: 30px 0 0; padding: 30px 0 0; border-top: 1px solid rgba(41, 55, 38, .18); list-style: none; text-align: center; }
+.team[hidden] { display: none; }
+.team li { min-width: 0; font-size: 15px; line-height: 1.35; }
+.team strong { display: block; margin-bottom: 2px; color: var(--charcoal); font-size: 16px; font-weight: 700; font-variation-settings: "wdth" 100, "wght" 700; }
+.face { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; object-fit: cover; background: var(--deep); color: var(--lime); font: 900 26px/1 var(--display); font-variation-settings: "wdth" 100, "wght" 600; letter-spacing: .04em; }
 
 .promise { min-height: 130vh; display: flex; align-items: center; padding: 20vh var(--pad); }
 .promise-panel { max-width: 780px; padding: clamp(28px, 4vw, 56px); border-radius: 12px; background: rgba(41, 55, 38, .93); }
@@ -146,11 +159,17 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 
 @media (max-width: 600px) {
   .topbar { padding-top: 14px; }
-  .brand img { height: 38px; width: 73px; }
-  .tog-text { display: none; }
-  .tog { width: 44px; padding: 0; justify-content: center; }
+  .brand img { width: 160px; }
+  .team { grid-template-columns: repeat(2, 1fr); gap: 24px 10px; }
   .santa-float { width: 190px; }
   .hero-hint { bottom: 12vh; }
+}
+/* phones held sideways: make room for Santa above the headline */
+@media (max-height: 479px) {
+  .hero-inner { justify-content: flex-end; padding-bottom: 18px; }
+  .hero-title { margin-top: 6px; font-size: clamp(36px, 15vh, 72px); }
+  .hero-for { margin-top: 10px; font-size: 20px; }
+  .hero-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
