@@ -25,6 +25,7 @@
 
 <div class="loader" id="loader">
   <canvas class="iris" id="iris" aria-hidden="true"></canvas>
+  <svg class="lights" id="lights" aria-hidden="true"></svg>
   <svg class="loader-key" id="loader-key" viewBox="0 0 177.57 442.31" aria-hidden="true">
     <defs><clipPath id="kh"><path d="M149.22,152.14c-10.18,9.38-15.5,22.9-14.53,36.73l16.23,232.24c0,11.88-9.28,21.2-21.16,21.2H47.82c-11.88,0-21.16-9.31-21.16-21.2l16.23-232.24c.97-13.83-4.34-27.35-14.53-36.73C10.91,136.12,0,113.15,0,87.61,0,38.79,40.1-.62,88.79,0c48.68-.63,88.79,38.78,88.79,87.61,0,25.54-10.91,48.51-28.36,64.53Z"/></clipPath></defs>
     <g clip-path="url(#kh)">
@@ -37,8 +38,8 @@
     <h1 class="loader-title" id="loader-title">You</h1>
     <p class="loader-attn" id="loader-attn" hidden></p>
     <div class="loader-actions" id="loader-actions">
-      <button type="button" class="btn" id="enter-music">Unlock with music</button>
-      <button type="button" class="btn-quiet" id="enter-quiet">Unlock quietly</button>
+      <button type="button" class="btn" id="enter-music"><span class="btn-key"><svg viewBox="0 0 177.57 442.31" aria-hidden="true"><path d="M149.22,152.14c-10.18,9.38-15.5,22.9-14.53,36.73l16.23,232.24c0,11.88-9.28,21.2-21.16,21.2H47.82c-11.88,0-21.16-9.31-21.16-21.2l16.23-232.24c.97-13.83-4.34-27.35-14.53-36.73C10.91,136.12,0,113.15,0,87.61,0,38.79,40.1-.62,88.79,0c48.68-.63,88.79,38.78,88.79,87.61,0,25.54-10.91,48.51-28.36,64.53Z"/></svg></span>Unlock with music</button>
+      <button type="button" class="btn-quiet" id="enter-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>Unlock quietly</button>
     </div>
   </div>
   <p class="sr-only" id="loader-status" role="status">Loading your card</p>
@@ -75,6 +76,8 @@
     </div>
   </section>
 
+  <!-- roughens the parchment's edge -->
+  <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="deckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <section class="note" id="note">
     <div class="note-card">
       <h2 class="note-dear" id="note-dear" data-fade>Hey there,</h2>
@@ -93,13 +96,14 @@
   <section class="promise" id="promise">
     <div class="promise-panel">
       <p class="eyebrow" data-fade>Looking ahead to <span id="next-year">2027</span></p>
-      <h2 class="big" data-reveal>Rest up. We've got more doors to unlock for <span class="lime" data-var="business">your business</span><span id="stop">.</span></h2>
+      <h2 class="big" data-reveal>Here's to a year of open doors for <span class="lime" data-var="business">your business</span><span id="stop">.</span></h2>
+      <p class="promise-sub" data-fade>Whatever you're building next, we're in your corner.</p>
     </div>
   </section>
 
   <footer class="card-footer">
     <p class="merry">Happy New Year<span id="footer-name"></span></p>
-    <a href="https://growthkeys.com" target="_blank" rel="noopener"><img class="footer-logo" src="logo-tagline.png" alt="Growth Keys: unlock brand, marketing, sales and scale" width="1056" height="251"></a>
+    <a href="https://growthkeys.com" target="_blank" rel="noopener"><img class="footer-logo" src="logo-vertical.png" alt="Growth Keys: unlock brand, marketing, sales and scale" width="777" height="212"></a>
   </footer>
 </main>
 </div>

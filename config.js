@@ -16,13 +16,17 @@ window.CARD = {
 
   // The faces under the signature, in this order. Delete a line to remove someone.
   // "photo" is a square picture in the team folder. Leave it '' to show initials.
+  // "company" is optional: use it for partners who work somewhere else.
   team: [
     { name: 'Dustin Keeslar', role: 'Owner and Lead Strategist', photo: 'team/dustin.webp' },
-    { name: 'Shaira Mendoza', role: 'Project Manager', photo: '' },
-    { name: 'Stephen Griffith', role: 'Full Stack Developer', photo: '' },
+    { name: 'Shaira Mendoza', role: 'Project Manager', photo: 'team/shaira.webp' },
+    { name: 'Stephen Griffith', role: 'Full Stack Developer', photo: 'team/stephen.webp' },
     { name: 'Archie Brady', role: 'Web and SEO Partner', photo: 'team/archie.webp' },
-    { name: 'Jason Mann', role: 'Photographer and Videographer', photo: '' },
+    { name: 'Jason Mann', role: 'Photographer and Videographer', photo: 'team/jason.webp' },
     { name: 'Lauren Caggiano', role: 'Copy Editor', photo: 'team/lauren.webp' },
+    { name: 'Jasmine Cousins', role: 'Direct Response Copywriter', photo: 'team/jasmine.webp' },
+    { name: 'Joe Noorthoek', company: 'Growth Colab', role: 'Business Growth Strategist', photo: 'team/joe.webp' },
+    { name: 'Jaret Wieland', company: 'Growth Colab', role: 'Business Growth Strategist', photo: 'team/jaret.webp' },
   ],
 
   // The year in "Looking ahead to ...".

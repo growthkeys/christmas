@@ -49,7 +49,12 @@
       face.src = p.photo;
     } else face = initials();
     who.textContent = p.name;
-    li.append(face, who, p.role || '');
+    li.append(face, who);
+    if (p.company) {
+      const co = document.createElement('span'); co.className = 'company'; co.textContent = p.company;
+      li.append(co);
+    }
+    li.append(p.role || '');
     $('team').append(li);
     $('team').hidden = false;
   });
@@ -341,6 +346,40 @@
   // ============================================================ the entrance
   const loader = $('loader');
   const keyFill = $('key-fill');
+
+  // Christmas lights across the top of the lock, drawn to fit the screen. They come on left to right.
+  const hangLights = () => {
+    const w = innerWidth, h = innerHeight, small = phone() || h < 480;
+    const COLORS = ['#cfff2e', '#ff4b3e', '#ffc145', '#4fb4ff', '#f6f1e6'];
+    const strand = (swags, top, sag, size, gap, first) => {
+      let wires = '', bulbs = '', n = first;
+      const span = w / swags;
+      for (let i = -1; i <= swags; i++) {
+        const x0 = (i + (first ? .5 : 0)) * span, count = Math.max(3, Math.round(span / gap));
+        wires += `<path class="wire" d="M${x0},${top}Q${x0 + span / 2},${top + sag * 2} ${x0 + span},${top}"/>`;
+        for (let j = 0; j < count; j++) {
+          const t = (j + .5) / count, x = x0 + span * t, y = top + sag * 4 * t * (1 - t);
+          if (x < -20 || x > w + 20) continue;
+          const color = COLORS[n % COLORS.length], on = .2 + x / w * .9;
+          const tilt = Math.atan2(sag * 4 * (1 - 2 * t), span) * 28 + Math.sin(n * 2.4) * 9;
+          bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${size})">`
+            + `<path d="M-6 8C-12 18-6 29 0 33C6 29 12 18 6 8Z" fill="${color}" opacity=".3"/>`
+            + `<g class="lit" style="animation-delay:${on.toFixed(2)}s,${(on + .4 + (n * 1.7) % 3.4).toFixed(2)}s">`
+            + `<circle cy="20" r="44" fill="url(#glow${n % COLORS.length})"/><path d="M-6 8C-12 18-6 29 0 33C6 29 12 18 6 8Z" fill="${color}"/>`
+            + `<path d="M-3 13C-5 18-4 22-3 24" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"/></g>`
+            + '<rect x="-6" y="-2" width="12" height="11" rx="2" fill="#0d130c"/></g>';
+          n++;
+        }
+      }
+      return wires + bulbs;
+    };
+    const glows = COLORS.map((c, i) => `<radialGradient id="glow${i}"><stop stop-color="${c}" stop-opacity=".55"/><stop offset=".45" stop-color="${c}" stop-opacity=".16"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+    const swags = Math.max(2, Math.round(w / 340));
+    $('lights').innerHTML = `<defs>${glows}</defs>`
+      + (h < 480 ? '' : strand(swags, -6, small ? 62 : 104, small ? .6 : .8, small ? 40 : 56, 2))
+      + strand(swags, -4, h < 480 ? 16 : small ? 30 : 48, small ? .75 : 1.05, small ? 44 : 62, 0);
+  };
+  hangLights();
   const assets = ['branch', 'forest', 'room'].map((n) => `scenes/${n}.webp`).concat('santa-sleigh.webp');
   let loaded = 0;
   const minShow = new Promise((r) => setTimeout(r, reduce ? 0 : 1400));
@@ -465,7 +504,8 @@
     fill.style.transform = `scaleX(${clamp(smoothY / maxScroll, 0, 1).toFixed(4)})`;
     requestAnimationFrame(frame);
   };
-  addEventListener('resize', () => { FW = 0; measure(); });
+  let hungAt = innerWidth;
+  addEventListener('resize', () => { FW = 0; measure(); if (!entered && innerWidth !== hungAt) { hungAt = innerWidth; hangLights(); } });
   addEventListener('load', measure);
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
