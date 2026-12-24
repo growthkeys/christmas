@@ -58,6 +58,7 @@ window.CARD = {
     'from the top': { file: 'logos/from-the-top.webp', plate: true },
     'daylily estates': { file: 'logos/daylily-estates.webp', plate: true },
     'hassett designs': { file: 'logos/hassett-designs.webp' },
+    'keller logistics group': { file: 'logos/keller-logistics-group.webp', tall: true },
   },
 
   // The note opens "Thank you for trusting us with [business] this year."
