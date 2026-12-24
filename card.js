@@ -30,6 +30,7 @@
     const img = $('loader-logo');
     img.classList.toggle('on-plate', !!logo.plate);
     img.classList.toggle('with-name', !!logo.showName);
+    img.classList.toggle('is-tall', !!logo.tall);
     img.onload = () => { img.hidden = false; if (!logo.showName) title.classList.add('sr-only'); };
     img.src = logo.file;
   }
@@ -44,7 +45,10 @@
   if (business.endsWith('.')) $('stop').remove();   // no double full stop after "Co."
   if (CARD.signedBy) $('signed-by').textContent = CARD.signedBy;
   if (CARD.nextYear) $('next-year').textContent = CARD.nextYear;
-  (CARD.team || []).forEach((p) => {
+  const ownThanks = (CARD.thanks || {})[business.toLowerCase()];
+  if (ownThanks) $('note-thanks').firstChild.textContent = `${ownThanks} `;
+  const ownCompany = (p) => p.company && p.company.toLowerCase() === business.toLowerCase();
+  (CARD.team || []).filter((p) => !ownCompany(p)).forEach((p) => {
     const li = document.createElement('li'), who = document.createElement('strong');
     const initials = () => {
       const f = document.createElement('span'); f.className = 'face'; f.setAttribute('aria-hidden', 'true');

@@ -42,6 +42,7 @@ h1, h2, p { margin: 0; }
 .loader-title.is-long { font-size: clamp(26px, 4.2vw, 56px); }
 .loader-logo { display: block; width: auto; height: auto; max-width: min(440px, 80vw); max-height: clamp(96px, 18vh, 170px); margin: 18px auto 0; }
 .loader-logo[hidden] { display: none; }
+.loader-logo.is-tall { max-height: clamp(120px, 26vh, 210px); }
 .loader-logo.on-plate { box-sizing: border-box; max-height: clamp(120px, 23vh, 190px); padding: 18px 26px; border-radius: 12px; background: #fff; }
 .loader-attn { margin-top: 14px; font-size: clamp(18px, 1.6vw, 22px); color: var(--lime); }
 .loader-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 34px; opacity: 0; visibility: hidden; transition: opacity .6s ease; }
@@ -164,6 +165,13 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 .chip { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--deep); }
 .chip svg { height: 32px; }
 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 14px; margin: 30px 0 0; padding: 30px 0 0; border-top: 1px solid rgba(94, 55, 12, .35); list-style: none; text-align: center; }
+/* Wider screens: two rows of three, then centred pairs. */
+@media (min-width: 601px) {
+  .team { grid-template-columns: repeat(6, 1fr); }
+  .team li { grid-column: span 2; }
+  .team li:nth-child(n+7):nth-child(odd) { grid-column: 2 / span 2; }
+  .team li:nth-child(n+7):nth-child(even) { grid-column: 4 / span 2; }
+}
 .team[hidden] { display: none; }
 .team li { min-width: 0; font-size: 15px; line-height: 1.35; }
 .team strong { display: block; margin-bottom: 2px; color: var(--charcoal); font-size: 16px; font-weight: 700; font-variation-settings: "wdth" 100, "wght" 700; }
@@ -201,7 +209,7 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 /* short screens: keep the lock clear of the lights */
 @media (max-height: 640px) {
   .loader { gap: 18px; padding-top: 84px; }
-  .loader-logo, .loader-logo.on-plate { max-height: 100px; margin-top: 12px; }
+  .loader-logo, .loader-logo.on-plate, .loader-logo.is-tall { max-height: 100px; margin-top: 12px; }
   .loader-logo.with-name { max-height: 56px; }
   .loader-key { height: 104px; }
   .loader-actions { margin-top: 22px; }
@@ -211,7 +219,7 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 @media (max-height: 479px) {
   .loader { gap: 12px; padding: 48px 24px 12px; }
   .loader-key { height: 84px; }
-  .loader-logo, .loader-logo.on-plate { max-height: 74px; margin-top: 8px; }
+  .loader-logo, .loader-logo.on-plate, .loader-logo.is-tall { max-height: 74px; margin-top: 8px; }
   .loader-logo.with-name { max-height: 38px; }
   .loader-logo.on-plate { padding: 9px 16px; }
   .loader-attn { margin-top: 6px; }
