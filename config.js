@@ -56,6 +56,8 @@ window.CARD = {
     'music encounters': { file: 'logos/music-encounters.webp' },
     'unfiltered podcast': { file: 'logos/unfiltered-podcast.webp', tall: true },
     'from the top': { file: 'logos/from-the-top.webp', plate: true },
+    'daylily estates': { file: 'logos/daylily-estates.webp', plate: true },
+    'hassett designs': { file: 'logos/hassett-designs.webp' },
   },
 
   // The note opens "Thank you for trusting us with [business] this year."
