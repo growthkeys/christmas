@@ -19,7 +19,14 @@
     return !t || /[{}\[\]<>|]|%%/.test(t) || /^(null|undefined|n\/a)$/i.test(t) ? '' : t.slice(0, max).trim();
   };
   const name = clean(params.get('name'), 40) || clean(CARD.name, 40);
-  const business = clean(params.get('business'), 70) || clean(CARD.business, 70);
+  // Email tools drop the business name in as it is, so an "&" in it must not cut it short.
+  const businessInLink = () => {
+    const raw = (location.search.match(/[?&]business=(.*)$/) || [])[1];
+    if (!raw) return '';
+    const own = raw.replace(/&amp;/gi, '&').split(/&(?=[\w.-]+=)/)[0].replace(/\+/g, ' ');
+    try { return decodeURIComponent(own).replace(/&amp;/gi, '&'); } catch { return params.get('business'); }
+  };
+  const business = clean(businessInLink(), 70) || clean(CARD.business, 70);
 
   const title = $('loader-title');
   title.textContent = business || name || 'You';
@@ -48,7 +55,8 @@
   const ownThanks = (CARD.thanks || {})[business.toLowerCase()];
   if (ownThanks) $('note-thanks').firstChild.textContent = `${ownThanks} `;
   const ownCompany = (p) => p.company && p.company.toLowerCase() === business.toLowerCase();
-  (CARD.team || []).filter((p) => !ownCompany(p)).forEach((p) => {
+  const onlyThese = (CARD.teamFor || {})[business.toLowerCase()];
+  (CARD.team || []).filter((p) => (onlyThese ? onlyThese.includes(p.name) : !ownCompany(p))).forEach((p) => {
     const li = document.createElement('li'), who = document.createElement('strong');
     const initials = () => {
       const f = document.createElement('span'); f.className = 'face'; f.setAttribute('aria-hidden', 'true');

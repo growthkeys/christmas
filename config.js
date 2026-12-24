@@ -31,6 +31,11 @@ window.CARD = {
     { name: 'Jaret Wieland', company: 'Growth Colab', role: 'Business Growth Strategist', photo: 'team/jaret.webp' },
   ],
 
+  // Show only these people on one business's card (business name in lowercase).
+  teamFor: {
+    'growth colab': ['Dustin Keeslar', 'Shaira Mendoza', 'Stephen Griffith'],
+  },
+
   // Client logos for the cover, matched to "business" in the link (lowercase).
   // "plate" puts a white card behind logos that need a light background.
   // "showName" keeps the business name under a logo that is only a symbol.
